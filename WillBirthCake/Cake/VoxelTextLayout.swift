@@ -32,7 +32,7 @@ nonisolated enum VoxelTextLayout {
 
     // MARK: - Content and placement
 
-    static let lines = ["HAPPY", "BIRTHDAY", "WILL"]
+    static let lines = ["HAPPY", "BIRTHDAY", "CHELSEA"]
 
     /// Cake voxels per text cell. 0.65 is the largest that still fits; 0.6 keeps a
     /// margin so a small nudge to the placement does not push letters through the
@@ -83,6 +83,10 @@ nonisolated enum VoxelTextLayout {
         "D": ["##.", "#.#", "#.#", "#.#", "##."],
         "W": ["#.#", "#.#", "#.#", "###", "#.#"],
         "L": ["#..", "#..", "#..", "#..", "###"],
+        "C": ["###", "#..", "#..", "#..", "###"],
+        "E": ["###", "#..", "##.", "#..", "###"],
+        // At three columns an S is the same shape as a 5; in a word it reads as S.
+        "S": ["###", "#..", "###", "..#", "###"],
     ]
 
     // MARK: - Layout

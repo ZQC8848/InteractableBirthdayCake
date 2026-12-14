@@ -49,11 +49,11 @@
 - 碎片会穿过剩余的蛋糕本体（蛋糕没有碰撞体，这是 [射线步进命中检测](decisions/hit-testing-by-ray-marching.md) 明确接受的代价）。碎片之间会互相碰撞。
 - 碎片 4 秒后**直接消失**，没有淡出。做淡出要逐个改材质，成本不低，先看实机观感值不值得。
 - 场景里没有地面，碎片会一直往下掉到超时为止。要不要在掌心高度放一个不可见地面，等真机看了观感再定。
-- 文字内容改成了 `HAPPY / BIRTHDAY / WILL`，改由 Swift 在 `Cake/VoxelTextLayout.swift` 里生成（不再烘在 JSON 里），字体仍是简易 3×5 点阵。改文案就改那里的 `lines`，然后**跑 `./Tools/VerifyVoxelLogic/run.sh`**——它会验证每个字符格是否仍被实心蛋糕包住。
+- 文字内容现在是 `HAPPY / BIRTHDAY / CHELSEA`（2026-12-14 从 WILL 改来，补了 C、E、S 三个字形），改由 Swift 在 `Cake/VoxelTextLayout.swift` 里生成（不再烘在 JSON 里），字体仍是简易 3×5 点阵。改文案就改那里的 `lines`，然后**跑 `./Tools/VerifyVoxelLogic/run.sh`**——它会验证每个字符格是否仍被实心蛋糕包住。
 - 文字用 0.6 倍的独立细网格，原因是 `BIRTHDAY` 在原网格上放不下（31 列 vs 可用 23 列），实测见 [architecture.md](architecture.md)。
 - 蛋糕放置时会绕 Y 轴转，让文字平面正对使用者。这会让面向明暗烘焙的 X/Z 两档跟着转——顶/底面不受影响，视觉上仍然成立，但值得知道。
 
-- 文字暴露到 80% 时底部提示切成 "Happy Birthday Will!"。实测需要约 9 次点击，而且必须**换位置打**——同一个点反复戳会停在 62.5%。觉得太久就调低 `ARCakeCoordinator.celebrationThreshold`。
+- 文字暴露到 80% 时底部提示切成 "Happy Birthday Chelsea!"。校验工具模拟需要约 10 次点击，而且必须**换位置打**——同一个点反复戳会停在 54.8%。觉得太久就调低 `ARCakeCoordinator.celebrationThreshold`。
 
 ## 容易踩坑的地方
 

@@ -105,7 +105,7 @@ struct ContentView: View {
         case .cakePlaced:
             VStack(spacing: 12) {
                 if coordinator.textExposure >= ARCakeCoordinator.celebrationThreshold {
-                    Text("Happy Birthday Will!")
+                    Text("Happy Birthday Chelsea!")
                         .font(.title2.weight(.bold))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.white)

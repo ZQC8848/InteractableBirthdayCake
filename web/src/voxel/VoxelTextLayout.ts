@@ -35,7 +35,7 @@ const f = Math.fround;
 
 // MARK: - Content and placement
 
-export const lines: readonly string[] = ['HAPPY', 'BIRTHDAY', 'WILL'];
+export const lines: readonly string[] = ['HAPPY', 'BIRTHDAY', 'CHELSEA'];
 
 /// Cake voxels per text cell. 0.65 is the largest that still fits; 0.6 keeps a
 /// margin so a small nudge to the placement does not push letters through the
@@ -79,6 +79,10 @@ const font: Readonly<Record<string, readonly string[]>> = {
   D: ['##.', '#.#', '#.#', '#.#', '##.'],
   W: ['#.#', '#.#', '#.#', '###', '#.#'],
   L: ['#..', '#..', '#..', '#..', '###'],
+  C: ['###', '#..', '#..', '#..', '###'],
+  E: ['###', '#..', '##.', '#..', '###'],
+  // At three columns an S is the same shape as a 5; in a word it reads as S.
+  S: ['###', '#..', '###', '..#', '###'],
 };
 
 // MARK: - Layout
