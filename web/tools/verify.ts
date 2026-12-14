@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   CakeModel, Explosion, FACES, TextLayout, VoxelGrid, coord, coordKey, flattenVoxels,
-  materialsByID, neighbours, parseVoxelScene,
+  materialsByID, neighbours, packScene, parseVoxelScene, unpackScene,
 } from '../src/voxel/index.ts';
 import type { Vec3, VoxelCoord, VoxelGeometry } from '../src/voxel/index.ts';
 
@@ -405,6 +405,26 @@ console.log('\n== web only: debris ==');
   }
   check('launch velocities are finite, including the fragment at the centre', finite);
   check('most fragments leave the blast centre', outward > picked.length * 0.75, `${outward}/${picked.length}`);
+}
+
+console.log('\n== web only: packed scene ==');
+{
+  // The Mattercraft build embeds the packed form, so it has to survive the round
+  // trip exactly — a dropped voxel here would be a hole in the shipped cake only.
+  const packedText = JSON.stringify(packScene(scene));
+  const restored = unpackScene(JSON.parse(packedText));
+  // Compared field by field: the source JSON also carries editor-only fields
+  // (parentId, layerId, color) that nothing reads and the packed form drops.
+  const used = (s: typeof scene) => JSON.stringify({
+    version: s.version,
+    projectName: s.projectName,
+    materials: s.materials,
+    models: s.models.map((m) => [m.id, m.name, m.visible, m.origin, m.voxels]),
+  });
+  check('packing round-trips every field the port reads', used(restored) === used(scene));
+  console.log(`  info  packed ${(packedText.length / 1024).toFixed(0)} KB vs ${(JSON.stringify(scene).length / 1024).toFixed(0)} KB minified JSON`);
+  check('the unpacked scene builds the same grid',
+    new VoxelGrid(flattenVoxels(restored), voxelSize).count === 6805);
 }
 
 console.log(`\n${failures === 0 ? 'ALL CHECKS PASSED' : `${failures} CHECK(S) FAILED`}`);

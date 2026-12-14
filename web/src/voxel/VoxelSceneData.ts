@@ -99,3 +99,60 @@ export function flattenVoxels(scene: VoxelSceneData): Voxel[] {
   }
   return all;
 }
+
+// MARK: - Packed form
+
+/// A scene with each layer's voxels flattened to `[x, y, z, materialId, …]`.
+///
+/// The JSON spells every voxel out as an object with four named fields, which is
+/// about 700 KB for this cake. Packed, the same data is a tenth of that — small
+/// enough to embed in a source file, which is how it reaches a Mattercraft project
+/// (see tools/build-mattercraft.ts). The JSON stays the source of truth; nothing
+/// edits the packed form by hand.
+export interface PackedScene {
+  version: number;
+  projectName: string;
+  materials: VoxelMaterialRecord[];
+  models: {
+    id: string;
+    name: string;
+    visible: boolean;
+    origin: number[];
+    packed: number[];
+  }[];
+}
+
+export function packScene(scene: VoxelSceneData): PackedScene {
+  return {
+    version: scene.version,
+    projectName: scene.projectName,
+    materials: scene.materials,
+    models: scene.models.map((model) => {
+      // A plain loop rather than flatMap: Mattercraft compiles against a `lib`
+      // older than ES2019, where flatMap does not exist.
+      const packed: number[] = [];
+      for (const v of model.voxels) packed.push(v.x, v.y, v.z, v.materialId);
+      return { id: model.id, name: model.name, visible: model.visible, origin: model.origin, packed };
+    }),
+  };
+}
+
+export function unpackScene(packed: PackedScene): VoxelSceneData {
+  return {
+    version: packed.version,
+    projectName: packed.projectName,
+    materials: packed.materials,
+    models: packed.models.map((model) => {
+      const voxels: VoxelRecord[] = [];
+      for (let i = 0; i + 3 < model.packed.length; i += 4) {
+        voxels.push({
+          x: model.packed[i],
+          y: model.packed[i + 1],
+          z: model.packed[i + 2],
+          materialId: model.packed[i + 3],
+        });
+      }
+      return { id: model.id, name: model.name, visible: model.visible, origin: model.origin, voxels };
+    }),
+  };
+}

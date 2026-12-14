@@ -212,6 +212,13 @@ export class CakeModel {
     return shadedColour(this.rgb(materialID), midTier);
   }
 
+  /// A material's unshaded colour, linear. For renderers that apply the face tiers
+  /// themselves — instanced debris multiplies this by a per-face tint.
+  linearColour(materialID: number): Vec3 {
+    const [r, g, b] = this.rgb(materialID);
+    return [srgbToLinear(r), srgbToLinear(g), srgbToLinear(b)];
+  }
+
   // MARK: - Palette
 
   private rgb(materialID: number): Vec3 {
