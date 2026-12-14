@@ -1,0 +1,11 @@
+{
+  "name": "willbirthcake-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "verify": "node tools/verify.ts"
+  }
+}
